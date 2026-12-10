@@ -65,3 +65,21 @@ h1, h2, h3, h4, h5, h6 {
 button:not(:disabled), [role="button"], select {
   cursor: pointer;
 }
+
+/* ─── Holiday decorations (src/components/seasonal/HolidayDecor.tsx) ─────────── */
+.holiday-bauble {
+  transform-origin: top center;
+  animation: holiday-sway 3.6s ease-in-out infinite alternate;
+}
+@keyframes holiday-sway {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(5deg); }
+}
+.holiday-ribbon {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 10px, transparent 10px 20px),
+    linear-gradient(90deg, #8E1B1B, #B22D2D 50%, #8E1B1B);
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-bauble { animation: none; }
+}

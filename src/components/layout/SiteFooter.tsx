@@ -90,6 +90,8 @@ export default function SiteFooter() {
               <li><Link href="/guides/visas" className="hover:text-soulo-white transition-colors">Visa Guides</Link></li>
               <li><Link href="/guides/escape-winter" className="hover:text-soulo-white transition-colors">Escape the Winter</Link></li>
               <li><Link href="/guides/winter-wonderland" className="hover:text-soulo-white transition-colors">Winter Wonderland</Link></li>
+              <li><Link href="/guides/white-christmas" className="hover:text-soulo-white transition-colors">White Christmas</Link></li>
+              <li><Link href="/guides/beach-christmas" className="hover:text-soulo-white transition-colors">Beach Christmas</Link></li>
             </ul>
           </div>
 

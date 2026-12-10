@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState, useRef } from "react";
 import SouloLogo from "@/components/ui/SouloLogo";
+import { HolidayGarland, HolidayRibbon } from "@/components/seasonal/HolidayDecor";
 
 // ─── Mega-menu definitions ─────────────────────────────────────────────────
 
@@ -60,6 +61,8 @@ const MENUS = {
       { href: "/guides/visas", label: "🛂 Visa Guides" },
       { href: "/guides/escape-winter", label: "☀️ Escape the Winter" },
       { href: "/guides/winter-wonderland", label: "❄️ Winter Wonderland" },
+      { href: "/guides/white-christmas", label: "🎄 White Christmas (from warm countries)" },
+      { href: "/guides/beach-christmas", label: "🏖️ Beach Christmas (from cold countries)" },
     ],
     cta: { href: "/guides", label: "Browse all guides →" },
   },
@@ -104,6 +107,7 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-soulo-slate border-b border-white/10">
+      <HolidayRibbon />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 
@@ -242,6 +246,8 @@ export default function SiteHeader() {
               { href: "/guides/visas",  label: "🛂 Visa Guides" },
               { href: "/guides/escape-winter", label: "☀️ Escape the Winter" },
               { href: "/guides/winter-wonderland", label: "❄️ Winter Wonderland" },
+              { href: "/guides/white-christmas", label: "🎄 White Christmas" },
+              { href: "/guides/beach-christmas", label: "🏖️ Beach Christmas" },
               { href: "/resources",     label: "🛡️ Resources" },
               { href: "/submit",        label: "📍 Submit a Spot" },
               { href: "/about",         label: "✨ About" },
@@ -272,6 +278,7 @@ export default function SiteHeader() {
           </nav>
         </div>
       )}
+      <HolidayGarland />
     </header>
   );
 }

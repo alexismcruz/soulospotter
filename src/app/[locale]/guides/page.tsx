@@ -88,6 +88,20 @@ export default async function GuidesIndexPage() {
               <span className="text-sm sm:text-base font-medium text-soulo-dark">❄️ Winter wonderland: markets, snow &amp; cosy cities</span>
               <span className="text-soulo-gold font-bold whitespace-nowrap">Read →</span>
             </Link>
+            <Link
+              href="/guides/white-christmas"
+              className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-soulo-linen border border-soulo-border hover:border-soulo-gold transition-colors"
+            >
+              <span className="text-sm sm:text-base font-medium text-soulo-dark">🎄 White Christmas: snowy trips for travellers from warm countries</span>
+              <span className="text-soulo-gold font-bold whitespace-nowrap">Read →</span>
+            </Link>
+            <Link
+              href="/guides/beach-christmas"
+              className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-soulo-linen border border-soulo-border hover:border-soulo-gold transition-colors"
+            >
+              <span className="text-sm sm:text-base font-medium text-soulo-dark">🏖️ Beach Christmas: sunny trips for travellers from cold countries</span>
+              <span className="text-soulo-gold font-bold whitespace-nowrap">Read →</span>
+            </Link>
           </div>
 
           {guides.length === 0 ? (

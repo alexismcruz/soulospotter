@@ -47,6 +47,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/guides/visas`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.85 },
     { url: `${BASE_URL}/guides/escape-winter`,     lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${BASE_URL}/guides/winter-wonderland`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${BASE_URL}/guides/white-christmas`,   lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${BASE_URL}/guides/beach-christmas`,   lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.85 },
     ...COUNTRY_GUIDE_SLUGS.map((slug) => ({
       url: `${BASE_URL}/guides/${slug}`,
       lastModified: new Date(),

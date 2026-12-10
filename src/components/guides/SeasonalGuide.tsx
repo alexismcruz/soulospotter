@@ -11,11 +11,6 @@ import { breezeSimUrl, safetyWingUrl, bookingStaysPath } from "@/lib/affiliates"
 
 const BASE = "https://soulospotter.com";
 
-const OTHER: Record<SeasonalGuide["slug"], { slug: SeasonalGuide["slug"]; label: string }> = {
-  "escape-winter": { slug: "winter-wonderland", label: "❄️ Prefer to enjoy winter? Christmas markets, snow & cosy cities" },
-  "winter-wonderland": { slug: "escape-winter", label: "☀️ Want to escape the cold? Warm places for November to February" },
-};
-
 export function seasonalMetadata(slug: SeasonalGuide["slug"]): Metadata {
   const g = SEASONAL_GUIDES[slug];
   const year = new Date().getFullYear();
@@ -30,7 +25,7 @@ export function seasonalMetadata(slug: SeasonalGuide["slug"]): Metadata {
 export default async function SeasonalGuidePage({ slug }: { slug: SeasonalGuide["slug"] }) {
   const g = SEASONAL_GUIDES[slug];
 
-  const allSlugs = g.groups.flatMap((grp) => grp.picks.map((p) => p.city));
+  const allSlugs = [...new Set(g.groups.flatMap((grp) => grp.picks.map((p) => p.city)))];
   const cities = await prisma.city.findMany({
     where: { slug: { in: allSlugs }, published: true },
     select: { slug: true, name: true, country: { select: { name: true, flagEmoji: true } } },
@@ -53,8 +48,6 @@ export default async function SeasonalGuidePage({ slug }: { slug: SeasonalGuide[
     faqSchema(g.faqs),
   ];
 
-  const other = OTHER[slug];
-
   return (
     <div className="flex flex-col min-h-screen">
       <JsonLd data={jsonLd} />
@@ -67,11 +60,12 @@ export default async function SeasonalGuidePage({ slug }: { slug: SeasonalGuide[
               <span>/</span>
               <Link href="/guides" className="hover:text-white transition-colors">Guides</Link>
               <span>/</span>
-              <span className="text-white">{slug === "escape-winter" ? "Escape the Winter" : "Winter Wonderland"}</span>
+              <span className="text-white">{g.crumb}</span>
             </nav>
             <p className="text-soulo-gold font-semibold text-sm uppercase tracking-widest mb-3">{g.kicker}</p>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-5">{g.h1}</h1>
             <p className="text-soulo-mist text-lg leading-relaxed max-w-3xl">{g.intro}</p>
+            {g.updated && <p className="mt-5 text-xs uppercase tracking-widest text-soulo-mist/80">Last reviewed {g.updated}</p>}
           </div>
         </section>
 
@@ -165,12 +159,17 @@ export default async function SeasonalGuidePage({ slug }: { slug: SeasonalGuide[
             </div>
           </section>
 
-          <Link
-            href={`/guides/${other.slug}`}
-            className="block p-5 rounded-2xl bg-soulo-linen border border-soulo-border hover:border-soulo-gold transition-colors text-soulo-dark font-semibold"
-          >
-            {other.label} →
-          </Link>
+          <div className="grid gap-3">
+            {g.related.map((r) => (
+              <Link
+                key={r.slug}
+                href={`/guides/${r.slug}`}
+                className="block p-5 rounded-2xl bg-soulo-linen border border-soulo-border hover:border-soulo-gold transition-colors text-soulo-dark font-semibold"
+              >
+                {r.label} →
+              </Link>
+            ))}
+          </div>
 
           <p className="text-xs text-soulo-mist border-t border-soulo-border pt-5">
             Seasons and weather patterns vary from year to year, so treat the timings above as a guide and check the forecast
